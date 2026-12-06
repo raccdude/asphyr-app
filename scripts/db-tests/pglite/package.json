@@ -1,0 +1,8 @@
+{
+  "name": "asphyr-db-tests-pglite",
+  "private": true,
+  "type": "module",
+  "description": "Runs the database tests in PGlite, a Postgres that runs in Node, for machines without Postgres.",
+  "scripts": { "test": "node run.mjs" },
+  "dependencies": { "@electric-sql/pglite": "0.6.0" }
+}

@@ -228,7 +228,7 @@ declare
   m uuid;
 begin
   r := tests.act(a, 'public.create_quest(''personal'', ''  study physics '', ''Chapter 2'', ''Learning'', 60)');
-  perform tests.check('personal quest: title trimmed and in capitals', r -> 'quest' ->> 'title' = 'STUDY PHYSICS');
+  perform tests.check('personal quest: title trimmed and kept as typed', r -> 'quest' ->> 'title' = 'study physics');
   perform tests.check('personal quest: the server judges it Hard', r -> 'quest' ->> 'difficulty' = 'HARD');
   perform tests.check('personal quest: 1h hard is 300 XP', (r -> 'quest' ->> 'xp_reward')::int = 300);
   perform tests.check('personal quest: learning attributes for 1h hard',
@@ -600,7 +600,7 @@ begin
   r := tests.daily(a, 'refresh');
   d := r -> 'quest' ->> 'id';
   perform tests.check('the daily quest''s rewards are set by the server',
-    r -> 'quest' ->> 'title' = 'BUILD A SMALL MECHANIC' and r -> 'quest' ->> 'difficulty' = 'MODERATE'
+    r -> 'quest' ->> 'title' = 'Build a small mechanic' and r -> 'quest' ->> 'difficulty' = 'MODERATE'
     and (r -> 'quest' ->> 'duration_minutes')::int = 30 and (r -> 'quest' ->> 'xp_reward')::int = 100
     and r -> 'quest' -> 'attribute_rewards' = '[{"name":"PROBLEM SOLVING","value":5},{"name":"KNOWLEDGE","value":2}]');
   perform tests.check('it''s dated with the user''s own day',
@@ -613,7 +613,7 @@ begin
 
   r := tests.daily(a, 'renew', 'Map your next month', 'iconSparklesSmall');
   perform tests.check('a new identity swaps an untouched daily quest',
-    r -> 'quest' ->> 'title' = 'MAP YOUR NEXT MONTH' and not exists (select 1 from public.quests where id = d));
+    r -> 'quest' ->> 'title' = 'Map your next month' and not exists (select 1 from public.quests where id = d));
   d := r -> 'quest' ->> 'id';
 
   perform tests.act(a, format('public.start_quest(%L)', d));
@@ -631,12 +631,12 @@ begin
   update public.quests set generated_on = generated_on - 2, completed_at = completed_at - interval '2 days' where id = d;
   r := tests.daily(a, 'refresh', 'Find your bottleneck');
   perform tests.check('the next day brings a new one and keeps the finished one',
-    r -> 'quest' ->> 'title' = 'FIND YOUR BOTTLENECK' and exists (select 1 from public.quests where id = d));
+    r -> 'quest' ->> 'title' = 'Find your bottleneck' and exists (select 1 from public.quests where id = d));
 
   update public.quests set generated_on = generated_on - 1 where id = (r -> 'quest' ->> 'id')::uuid;
   r := tests.daily(a, 'refresh', 'Review your week');
   perform tests.check('an untouched daily from yesterday is replaced',
-    r -> 'quest' ->> 'title' = 'REVIEW YOUR WEEK'
+    r -> 'quest' ->> 'title' = 'Review your week'
     and (select count(*) from public.quests where user_id = a and type = 'daily' and status = 'AVAILABLE') = 1);
 end;
 $$;
@@ -871,7 +871,7 @@ declare
 begin
   r := tests.act(a, format('public.update_quest(%L, %L, %L, %L, 60)', p, 'Read two books', 'Slowly', 'Creative'));
   perform tests.check('an untouched quest can be fully edited, and its rewards are worked out again',
-    r -> 'quest' ->> 'title' = 'READ TWO BOOKS' and r -> 'quest' ->> 'description' = 'Slowly'
+    r -> 'quest' ->> 'title' = 'Read two books' and r -> 'quest' ->> 'description' = 'Slowly'
     and r -> 'quest' ->> 'category' = 'CREATIVE' and (r -> 'quest' ->> 'duration_minutes')::int = 60
     and (r -> 'quest' ->> 'xp_reward')::int = 200
     and r -> 'quest' -> 'attribute_rewards' = '[{"name":"CREATIVITY","value":10}]');
@@ -885,7 +885,7 @@ begin
   perform tests.act(a, format('public.start_quest(%L)', p));
   r := tests.act(a, format('public.update_quest(%L, %L, %L, %L, 120)', p, 'Physics exam', 'New words', 'Learning'));
   perform tests.check('a started quest only changes its title and description',
-    r -> 'quest' ->> 'title' = 'PHYSICS EXAM' and r -> 'quest' ->> 'description' = 'New words'
+    r -> 'quest' ->> 'title' = 'Physics exam' and r -> 'quest' ->> 'description' = 'New words'
     and r -> 'quest' ->> 'difficulty' = 'MODERATE' and (r -> 'quest' ->> 'duration_minutes')::int = 60
     and r -> 'quest' ->> 'category' = 'CREATIVE' and (r -> 'quest' ->> 'xp_reward')::int = 200);
 
@@ -894,7 +894,7 @@ begin
   r := tests.act(a, format('public.update_quest(%L, %L, null, %L, null, %L::text[])', m, 'Learn SwiftUI', 'Development',
     array['A', 'B', 'C']));
   perform tests.check('a main quest with a ticked step keeps its steps',
-    r -> 'quest' ->> 'title' = 'LEARN SWIFTUI' and r -> 'quest' -> 'steps' -> 0 ->> 'title' = 'One'
+    r -> 'quest' ->> 'title' = 'Learn SwiftUI' and r -> 'quest' -> 'steps' -> 0 ->> 'title' = 'One'
     and r -> 'quest' -> 'steps' -> 0 ->> 'done_at' is not null and jsonb_array_length(r -> 'quest' -> 'steps') = 4);
 
   perform tests.check('the title still can''t be blank when editing',

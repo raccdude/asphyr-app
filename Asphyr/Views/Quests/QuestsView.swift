@@ -507,7 +507,7 @@ private extension View {
         .environment(QuestStore(quests: [
             Quest(
                 type: .dailyQuest,
-                title: "BUILD A SMALL MECHANIC",
+                title: "Build a small mechanic",
                 description: "Turn a simple idea into a working feature.",
                 iconName: "iconQuestGamepad",
                 xpReward: 100,

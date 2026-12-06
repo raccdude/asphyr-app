@@ -406,7 +406,7 @@ extension Quest {
     /// Fixed until daily quests are generated from the aspiration and archetype.
     static let sampleDaily = Quest(
         type: .dailyQuest,
-        title: "BUILD A SMALL MECHANIC",
+        title: "Build a small mechanic",
         description: "Turn a simple idea into a working feature.",
         objective: "Implement one small gameplay mechanic in your current project.",
         iconName: "iconQuestGamepad",
@@ -425,7 +425,7 @@ extension Quest {
     static let samples = [
         Quest(
             type: .mainQuest,
-            title: "STUDY MIDTERM",
+            title: "Study midterm",
             iconName: "iconQuestBook",
             difficulty: .moderate,
             xpReward: 500,
@@ -440,7 +440,7 @@ extension Quest {
         ),
         Quest(
             type: .dailyQuest,
-            title: "BUILD A SMALL MECHANIC",
+            title: "Build a small mechanic",
             description: "Turn a simple idea into a working feature.",
             objective: "Implement one small gameplay mechanic in your current project.",
             iconName: "iconQuestGamepad",
@@ -457,7 +457,7 @@ extension Quest {
         ),
         Quest(
             type: .personalQuest,
-            title: "BUILD PORTFOLIO",
+            title: "Build portfolio",
             description: "Develop using SwiftUI",
             iconName: "iconQuestHammer",
             xpReward: 75,
@@ -465,7 +465,7 @@ extension Quest {
         ),
         Quest(
             type: .personalQuest,
-            title: "STUDY PHYSICS",
+            title: "Study physics",
             description: "Learn fundamentals",
             iconName: "iconQuestAtom",
             xpReward: 50,
