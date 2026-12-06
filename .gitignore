@@ -7,3 +7,12 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+
+# Project docs stay on the developer's machine only (since 27 Nov 2026);
+# the README's icon and screenshots in docs/assets stay in the repo
+/docs/*
+!/docs/assets/
+/asphyr-docs-*.zip
+
+# PGlite test runner
+node_modules/

@@ -1,5 +1,5 @@
--- The Store: Embers, earned from completed quests and spent on cloaks. See
--- docs/superpowers/specs/2026-11-12-store-and-inventory-design.md.
+-- The Store: Embers, earned from completed quests and spent on cloaks. The design
+-- notes are kept with the project files, outside the repo.
 
 alter table public.player_progress
   add column embers integer not null default 0 check (embers >= 0);

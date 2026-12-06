@@ -43,9 +43,8 @@ ASPHYR turns real-world self-improvement into a game-inspired journey. You creat
 12. [Repository Contents](#repository-contents)
 13. [Run the App](#run-the-app)
 14. [Testing](#testing)
-15. [Documentation](#documentation)
-16. [Author](#author)
-17. [License](#license)
+15. [Author](#author)
+16. [License](#license)
 
 </details>
 
@@ -202,13 +201,13 @@ The same lists run in the app, to preview the reward while typing, and on the se
 - **Keyword difficulty.** It knows 35 English words and can't read context.
 - **Needs internet.** Every quest action is checked by the server.
 - **Sharing.** Installs from Xcode last 7 days; TestFlight needs the Apple Developer Program.
-- **The quest log grows.** Finished quests are kept with no search or archive yet.
+- **The quest log grows.** Finished quests are kept, with search but no filters or archive yet.
 - **iPhone only**, iOS 26.5 or later, portrait.
 - **No outside testers yet.** A test with friends is planned.
 
 **Next steps**
 
-1. Character stages at level 10 (Adept) and level 20 (Ascended).
+1. Character stages at level 10 (Adept) and level 20 (Ascended), already designed in Figma.
 2. Quest log search and filters, and a log that folds old quests into a summary.
 3. A premium UI/UX redesign.
 4. Smarter, AI-based difficulty.
@@ -273,7 +272,7 @@ asphyr-app/
 │   ├── tests/                   # Database tests
 │   └── demo/                    # Fills a demo account with progress
 ├── scripts/                     # Test runners: rule-tests and db-tests
-├── docs/                        # Specs, notes and README assets
+├── docs/assets/                 # The icon and screenshots in this README
 └── README.md
 ```
 
@@ -306,22 +305,9 @@ You need a Mac with **Xcode 27.2** or later, and an iPhone or simulator on **iOS
 | Database tests | `zsh scripts/db-tests/run.sh` | 168 checks on the server's quest, reward, photo and security rules on a fresh local database, plus 8 tests for the Delete Account function |
 
 > [!NOTE]
-> The database tests need a local Postgres (`brew install postgresql@17`) and, for the function tests, Deno (`brew install deno`). They never touch the real data.
+> The database tests need a local Postgres (`brew install postgresql@17`) and, for the function tests, Deno (`brew install deno`). Without Postgres, `npm install` then `npm test` in `scripts/db-tests/pglite` runs the same 168 checks in PGlite. They never touch the real data.
 
 Every change was also tested by hand on an iPhone 12 Pro Max before it was merged.
-
----
-
-## Documentation
-
-| Document | What's inside |
-|---|---|
-| [Design decisions](docs/DESIGN-DECISIONS.md) | Why the app looks and behaves the way it does |
-| [Implementation notes](docs/IMPLEMENTATION-NOTES.md) | How each screen and rule was built, and what's planned |
-| [Backend spec](docs/BACKEND-SPEC.md) | The Supabase design, step by step |
-| [XP system](docs/XP-SYSTEM-SPEC.md) | Levels, rewards and limits |
-| [Journey constellations](docs/JOURNEY-CONSTELLATIONS-SPEC.md) | The five chapters and their stars |
-| [Release checklist](docs/RELEASE-CHECKLIST.md) | What to do before sharing the app |
 
 ---
 
